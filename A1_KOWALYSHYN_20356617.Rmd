@@ -1,0 +1,73 @@
+---
+title: "A1_Kowalyshyn_20356617"
+author: "Kaden Kowalyshyn"
+output: html_document
+date: "2025-09-02"
+---
+https://github.com/KadenKowalys/BIOL432_Assignment1
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+```{r}
+library(dplyr)
+```
+
+```{r}
+library(ggplot2)
+```
+
+1. Loading revised measurements.csv file
+
+```{r}
+source("dataGenerato.R")
+```
+
+
+```{r}
+source("volumeEstimato.R")
+```
+
+```{r}
+measurement_data<- read.csv("./measurements.csv")
+```
+
+2. Sorting Data
+
+```{r}
+measurement_data <- measurement_data %>% 
+  arrange(Species, Observer, Volume)
+head(measurement_data)
+```
+3. Average limb volume for each species
+
+```{r}
+measurement_data %>%
+  group_by(Species) %>%
+  summarise(Mean = mean(Volume, na.rm = TRUE))
+```
+4. Number of Observations for each combination of species and observer
+
+```{r}
+measurement_data %>%
+  group_by(Species, Observer) %>%
+  summarise(Mean = mean(Volume), Observations = length(Volume))
+```
+
+5. Creating Single Boxplot
+
+```{r}
+ggplot(measurement_data, aes(x = Species, y = Volume, fill = Species)) + geom_boxplot() +
+  ylab(bquote("Volume (" ~ cm^3 ~ ")"))
+```
+
+
+6. Creating multi-panel plot
+
+```{r}
+ggplot(measurement_data, aes(Volume)) +
+  geom_histogram(bindwidth = 200) + facet_wrap(~ Species)
+```
+
